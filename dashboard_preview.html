@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>情感分析与舆情监测仪表盘预览</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(59,130,246,.18), transparent 28%),
+        linear-gradient(135deg, #07111f 0%, #0b1730 55%, #101b38 100%);
+      color: #e5eefc;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 40px;
+    }
+    .card {
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(148,163,184,.16);
+      border-radius: 22px;
+      box-shadow: 0 20px 45px rgba(2,6,23,.24);
+      backdrop-filter: blur(12px);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+    }
+    .metric {
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
+      padding: 18px;
+    }
+    .metric strong {
+      font-size: 34px;
+      display: block;
+      margin-top: 6px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 18px;
+    }
+    @media (max-width: 900px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+    ul {
+      line-height: 1.9;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>细粒度情感分析与舆情监测平台</h1>
+      <p>这个 HTML 页面用于展示实验项目的静态预览效果；动态交互与模型推理请运行 Streamlit 应用。</p>
+    </div>
+
+    <div class="grid">
+      <div class="metric"><span>总评论数</span><strong>12</strong></div>
+      <div class="metric"><span>积极评论</span><strong style="color:#22c55e;">5</strong></div>
+      <div class="metric"><span>中性评论</span><strong style="color:#f59e0b;">3</strong></div>
+      <div class="metric"><span>消极评论</span><strong style="color:#ef4444;">4</strong></div>
+    </div>
+
+    <div class="two-col" style="margin-top:18px;">
+      <div class="card">
+        <h2>舆情比例分布</h2>
+        <div id="pie" style="height:420px;"></div>
+      </div>
+      <div class="card">
+        <h2>模拟评论样本</h2>
+        <ul>
+          <li>这款耳机的降噪效果很惊艳，坐地铁也很安静。</li>
+          <li>用了两天就开始发热，真的有点失望。</li>
+          <li>外观设计时尚，但续航表现一般。</li>
+          <li>在太阳底下根本看不清屏幕上的字。</li>
+          <li>客服回复很耐心，问题很快就解决了。</li>
+          <li>开机速度非常慢，每次都要等很久。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    Plotly.newPlot('pie', [{
+      type: 'pie',
+      labels: ['Positive', 'Neutral', 'Negative'],
+      values: [5, 3, 4],
+      hole: 0.48,
+      marker: {
+        colors: ['#22c55e', '#f59e0b', '#ef4444'],
+        line: { color: '#07111f', width: 3 }
+      },
+      textinfo: 'label+percent',
+      textfont: { color: '#fff', size: 16 }
+    }], {
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: 'rgba(0,0,0,0)',
+      font: { color: '#e5eefc' },
+      margin: { l: 10, r: 10, t: 20, b: 20 }
+    }, {displayModeBar: false, responsive: true});
+  </script>
+</body>
+</html>
